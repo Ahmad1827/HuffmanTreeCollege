@@ -1,0 +1,58 @@
+AHMAD ARNAOUTE 314CD
+TEMA 2 SDA
+Cerinte:
+    La inceout declar variabilele necesare rezolvarii probl si citesc
+    din fisier elementele comune tuturor cerintelor.
+    Introduc in heap valorile satelitiilor (frecv si numele).
+    Construirea arborelui:
+        -Algoritmul initial este de a adauga intr un nou heap elementele din heapul
+        initial cu nodurile de legatura.
+        -Scot elementele din heap care reprez elem cu frecv cea mai mica, frecventele lor
+        adunate si numele lor concatenate sunt adaugate intr o variabila de tip itemtype si
+        este adaugat in heapul initial.
+        -Elementele folosite pt a creea nodul de legatura sunt bagate in heapul nou.
+        -La final adaugam si ultimul nod ramas in heapul nou.
+        -Acum heapul nou are toate elementele pe care trebuie sa le adaugam in arbore.
+        -Pt construirea arborelui ne facem un vector de arbori. fiecare element din vector
+        reprezinta fiecare element din heapul nou transformat intr un arbore cu elementul
+        acela ca radacina.
+        -Cand am creat heapul nou am pus si valori de tip parent_id pt a stii care este 
+        parintele unui nod.
+        -Arborele pe care o sa il creeam il initializam momentan cu elementul din vector care
+        reprezinta radacina.
+        -Folosindu ne de parent id trecem prin parintii fiecarui nod din heap, gasim id-ul
+        elementului parinte si introducem in arborele nostru pt elementul parinte ca copil
+        pe elementul la care suntem momentan in heap.
+        -In final arborele nostru care pointeaza spre radacina o sa fie complet.
+    Cerinta 1:
+        -Calculam recursiv heightul arborelui.
+        -Pt fiecare nivel de la 1-height afisam elementele.
+        -In functia levelorder se afiseaza elementele de pe nivelul level care e dat
+        din main. Un exemplu ar fi cand level = 2 atunci o sa mergem in adancime un nivel 
+        si variabila level devine 1 si daca level = 1 inseamna ca va trebui sa afisam elem
+        la care suntem pt ca suntem pe nivelul dat. Alt exemplu ar fi daca level = 1
+        atunci in functie vede ca level e deja = cu 1 deci o sa mi afiseze radacina si iese
+        din functie.
+    Cerinta 2:
+        -Citim codificarea si o parcurgem caracter cu caracter.
+        -Luam o variabila iter prin care iteram prin arbore.
+        -Daca suntem la caracterul 0 atunci o sa mearga pe fiul cel stang al arborelui,
+        daca acest fiu nu exista si elementul la care sunt nu este un nod de legatura si 
+        este un satelit atunci o sa afisam elementul si continuam cu codificarea tot de la 
+        acelasi 0 dar iter se reinitializeaza cu radacina (la fel si pt carct 1 doar ca 
+        merge pe fiul drept)
+    Cerinta 3:
+        -Parcurg tot arborele recursiv.
+        -Imi creez un sir de caractere care va reprezenta codificarea.
+        -Ma duc in adancime in arbore pana gasesc elementul.
+        -Pt fiecare parcurgere in stanga adaug val 0 in sir (la fel si pt dreapta
+        cu val 1).
+        -Cand il gasesc ies din recursie si afisez codificarea de pana acolo si continui cu 
+        acelasi algoritm pt toate elementele date.
+    Cerinta 4:
+        -Citesc numele 2 cate 2. Pt primele doua calculez cel mai apropiat ascendent, iar 
+        pt urmatoarul nume o sa calculez cel mai apropiat ascendent pt ascendentul calculat
+        inainte si numele curent.
+        -Pt calcularea ascendentului merg pe fiecare nivel si pt elementul de pe cel mai 
+        de jos nivel in care se poate ajunge din el si in primul nume si in al doilea,
+        acel element este cel mai apropiat ascendent comun.
